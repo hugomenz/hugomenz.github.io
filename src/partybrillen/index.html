@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Stuttgart Partybrillen | Gestalte deine Brille</title>
+  <meta name="description" content="Wähle aus sechs Motiven, probiere acht Farben aus und gestalte deine eigene Partybrille mit Namen.">
+  <meta name="theme-color" content="#fffaf2">
+  <meta property="og:title" content="Stuttgart Partybrillen">
+  <meta property="og:description" content="Dein Name, deine Farben. Gestalte deine Partybrille für Weihnachten oder Silvester.">
+  <meta property="og:image" content="https://hugomenz.github.io/partybrillen/familie.webp">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="preload" href="./BarlowCondensed_700Bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./formen.js"></script>
+  <script defer src="./preview.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 5 2.2C12.8 12.2 12 12 12 14m0 3h.01"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.4 8.4 0 1 1 .8 6"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="m14.75 5-7 7 7 7"/></symbol>
+    <symbol id="orbit" viewBox="0 0 24 24"><path d="M8 16c-4-.7-6-2.2-6-4.1C2 9.2 6.3 7 12 7s10 2.2 10 5-4.5 5-10 5m3-3-3 3 3 3"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="message" viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-6.5 4V6A2 2 0 0 1 5 4Z"/><path d="M8 9h9m-9 4h6"/></symbol>
+    <symbol id="share-icon" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M6 11H4v10h16V11h-2"/></symbol>
+    <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></symbol>
+    <symbol id="spark" viewBox="0 0 9 9"><path d="M4 0h1v3h1v1h3v1H6v1H5v3H4V6H3V5H0V4h3V3h1Z"/></symbol>
+    <symbol id="heart" viewBox="0 0 13 11"><path fill="#f23245" d="M2 0h3v1h1v1h1V1h1V0h3v1h1v1h1v3h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v-1H5V9H4V8H3V7H2V6H1V5H0V2h1V1h1Z"/><path fill="white" d="M2 2h2v1H3v1H2z"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <div class="brand"><img src="./icon.svg" width="54" height="34" alt=""><span>Stuttgart <b>Partybrillen</b></span></div>
+      <button class="how" id="help"><svg class="icon"><use href="#question"/></svg>So geht’s</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>Bitte aktiviere JavaScript, um die Brillen zu gestalten.</noscript>
+    <section class="studio" aria-label="Modell auswählen und ansehen">
+      <div class="stage">
+        <div class="deco" aria-hidden="true">
+          <svg><use href="#spark"/></svg><svg><use href="#spark"/></svg><svg><use href="#spark"/></svg>
+          <svg><use href="#spark"/></svg><svg><use href="#spark"/></svg><svg><use href="#spark"/></svg>
+        </div>
+        <div class="model-title"><span id="model" aria-live="polite">Rentier</span></div>
+        <button id="save" class="round" title="Bild speichern" aria-label="Vorschau als Bild speichern"><svg class="icon"><use href="#download"/></svg></button>
+        <div class="shadow"></div>
+        <canvas id="preview" width="1200" height="760" tabindex="0" role="img" aria-label="Vorschau der Brille" aria-describedby="gesture"></canvas>
+        <button id="prev" class="round" aria-label="Vorheriges Modell"><svg class="icon"><use href="#back"/></svg></button>
+        <button id="angle" aria-label="Zwischen Front- und Schrägansicht wechseln"><svg class="icon"><use href="#orbit"/></svg><span id="gesture">Zum Drehen ziehen</span></button>
+        <button id="next" class="round" aria-label="Nächstes Modell"><svg class="icon flip"><use href="#back"/></svg></button>
+      </div>
+      <div id="models" role="group" aria-label="Sechs Modelle"></div>
+    </section>
+    <section class="controls" aria-labelledby="headline">
+      <h1 id="headline">Deine Partybrille <svg aria-hidden="true"><use href="#heart"/></svg></h1>
+      <div class="name-field">
+        <div class="row"><label for="name">Dein Name</label><span id="count">3 / 8</span></div>
+        <div class="input-wrap">
+          <input id="name" type="text" autocomplete="off" spellcheck="false" autocapitalize="characters" maxlength="8" value="MIA" placeholder="Ohne Namen" aria-describedby="count">
+          <button id="clear" title="Name entfernen" aria-label="Name entfernen"><svg class="icon"><use href="#close"/></svg></button>
+        </div>
+      </div>
+      <div class="editor">
+        <div class="row"><h2 id="part-label">Was möchtest du färben?</h2>
+          <button id="reset" title="Originalfarben wiederherstellen"><svg class="icon"><use href="#again"/></svg>Zurücksetzen</button>
+        </div>
+        <div id="parts" role="group" aria-labelledby="part-label"></div>
+      </div>
+      <div class="colors">
+        <div class="row"><h2 id="color-label">Farbe für das Gestell</h2><span id="color" aria-live="polite">Rot</span></div>
+        <div id="palette" role="group" aria-labelledby="color-label"></div>
+        <p id="feedback" aria-live="polite" hidden></p>
+      </div>
+      <div class="actions">
+        <button class="primary" id="prepare"><svg class="icon"><use href="#message"/></svg>Privatnachricht erstellen</button>
+        <p>Die Größe klären wir vor dem Druck. Versand per Post.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="info" aria-labelledby="info-title">
+    <button class="round dismiss" aria-label="Schließen" autofocus><svg class="icon"><use href="#close"/></svg></button>
+    <img class="family" src="./familie.webp" alt="Drei Personen mit personalisierten Partybrillen als Nikolaus, Tannenbaum und Rentier" width="1774" height="887" loading="lazy">
+    <div class="dialog-body">
+      <h2 id="info-title">So geht’s</h2>
+      <ol>
+        <li>Wähle ein Motiv. Ziehe die Brille nach links oder rechts, um sie zu drehen.</li>
+        <li>Gib deinen Namen ein oder lass das Feld leer. Wähle ein Teil der Brille und tippe auf eine Farbe.</li>
+        <li>Erstelle deine Nachricht und schick sie mir im privaten Chat. Die passende Größe klären wir zusammen.</li>
+      </ol>
+      <p class="note">Die Bilder sind Entwürfe. Farben und Platzierung des Namens können beim 3D-Druck leicht abweichen.</p>
+      <button class="primary dismiss">Brille gestalten</button>
+    </div>
+  </dialog>
+  <dialog id="out" aria-labelledby="out-title">
+    <button class="round dismiss" aria-label="Schließen"><svg class="icon"><use href="#close"/></svg></button>
+    <div class="dialog-body">
+      <h2 id="out-title">Deine Nachricht</h2>
+      <p>Kopiere den Text in unseren privaten Chat oder teile ihn über deine Nachrichten-App.</p>
+      <textarea id="draft" rows="9" aria-label="Deine Privatnachricht" spellcheck="false"></textarea>
+      <div class="send">
+        <button class="primary" id="copy"><svg class="icon"><use href="#copy-icon"/></svg><span>Text kopieren</span></button>
+        <button class="secondary" id="share"><svg class="icon"><use href="#share-icon"/></svg>Teilen</button>
+      </div>
+      <p id="status" role="status" class="note">Du entscheidest, an wen du die Nachricht sendest.</p>
+    </div>
+  </dialog>
+</body>
+</html>
