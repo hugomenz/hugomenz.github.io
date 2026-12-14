@@ -54,7 +54,7 @@ main.wrap{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(390px,1fr);
 .thumb .icon{display:none;position:absolute;top:-5px;right:-5px;background:var(--ink);color:white;border-radius:50%;width:21px;height:21px;padding:3px;stroke-width:3}
 .thumb[aria-pressed=true] .icon{display:block}
 .controls{min-width:0;display:flex;flex-direction:column;gap:clamp(22px,3.3vh,36px);padding:3px 0}
-h1,.dialog-body h2{display:flex;align-items:center;gap:15px;font:700 clamp(43px,4.15vw,65px)/1 Barlow,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.02em}
+h1,.dialog-body h2{display:flex;align-items:center;gap:15px;font:700 clamp(43px,4.05vw,56px)/1 Barlow,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.02em}
 h1 svg{width:.68em;height:.61em;transform:rotate(9deg);margin-top:.08em}
 .row{margin-bottom:11px;gap:5px}
 h2,label{font-size:17px;font-weight:700;letter-spacing:-.035em}
@@ -148,9 +148,11 @@ textarea{width:100%;resize:vertical;min-height:9em;height:clamp(160px,35dvh,310p
   .brand span{font-size:19px}
   .brand img{width:36px}
   main.wrap{padding-top:14px;gap:20px}
-  .stage{aspect-ratio:1.52}
-  #preview{top:11%;height:76%;filter:drop-shadow(0 5px 3px #30234a18)}
-  .model-title{font-size:21px;top:15px;left:15px}
+  .stage{aspect-ratio:1.40}
+  #preview{top:15.5%;height:68.5%;filter:drop-shadow(0 5px 3px #30234a18)}
+  .model-title{font-size:20px;top:12px;left:14px}
+  .shadow{bottom:17%}
+  #save{top:8px;right:9px}
   #prev,#next,#angle{bottom:9px}
   #angle{font-size:12px;height:34px;gap:4px}
   #angle .icon{width:22px}
@@ -193,8 +195,10 @@ textarea{width:100%;resize:vertical;min-height:9em;height:clamp(160px,35dvh,310p
   #reset{font-size:11px;gap:2px}
   .part{font-size:12px;padding:0 5px}
   .row h2{font-size:14px}
+  #angle{font-size:11px;bottom:5px}
+  .model-title{font-size:18px}
 }
 @media(max-width:600px) and (min-height:670px){
-  .stage{position:sticky;top:0;z-index:5;max-height:33svh;width:100%;box-shadow:0 -16px 0 0 var(--cream)}
+  .stage{position:sticky;top:0;z-index:5;max-height:34svh;width:100%;box-shadow:0 -16px 0 0 var(--cream),0 0 0 6px var(--cream)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
